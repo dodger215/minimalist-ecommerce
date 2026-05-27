@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products - Scandi</title>
+    <meta name="description" content="Browse our curated collection of minimalist furniture and lifestyle products." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body class="bg-white text-gray-900 font-sans selection:bg-gray-900 selection:text-white pb-24">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="/" class="text-2xl font-semibold tracking-tight">Scandi.</a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
+          <a href="/products.html" class="text-gray-900 font-semibold">Shop</a>
+          <a href="/#categories-section" class="hover:text-gray-900 transition-colors">Categories</a>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="/cart.html" class="relative text-gray-700 hover:text-gray-900 transition-colors">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="cart-badge absolute -top-1.5 -right-2 bg-gray-900 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center transition-transform">0</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Wrapper -->
+    <div class="pt-32 pb-16 px-6 max-w-7xl mx-auto">
+
+      <!-- Breadcrumb -->
+      <div class="flex items-center gap-2 text-sm text-gray-400 mb-8">
+        <a href="/" class="hover:text-gray-900 transition-colors">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+        <span class="text-gray-600 font-medium">Shop</span>
+      </div>
+
+      <!-- Two-column layout -->
+      <div class="products-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <!-- Search -->
+          <p class="sidebar-section-title">Search</p>
+          <div class="sidebar-search-wrap">
+            <i data-lucide="search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              class="sidebar-search"
+              placeholder="Search products…"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Categories -->
+          <p class="sidebar-section-title">Categories</p>
+          <div id="filterCategories" class="sidebar-cats">
+            <div style="text-align:center;padding:1rem 0"><div class="loader" style="margin:auto"></div></div>
+          </div>
+        </aside>
+
+        <!-- Main content -->
+        <section>
+          <!-- Header row -->
+          <div class="products-header">
+            <h1 id="pageTitle">All Products</h1>
+            <span id="resultsCount" class="results-count"></span>
+          </div>
+
+          <!-- Grid -->
+          <div id="productsGrid" class="products-grid">
+            <div style="grid-column:1/-1;display:flex;justify-content:center;padding:5rem 0">
+              <div class="loader"></div>
+            </div>
+          </div>
+
+          <!-- Load more -->
+          <div style="text-align:center;margin-top:3rem">
+            <button id="loadMoreBtn" class="btn-secondary" style="display:none">
+              Load more products
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="/products.js"></script>
+  </body>
+</html>
